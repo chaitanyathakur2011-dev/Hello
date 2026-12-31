@@ -42,6 +42,23 @@ section{scroll-margin-top:90px}
 @media(max-width:520px){.nav{padding:0 16px}.hero{padding-top:42px}.hero h1{letter-spacing:-2.5px}.model-card{border-radius:14px}.btn{padding:14px 18px}.section-head h2,.about h2,.contact h2{letter-spacing:-1.4px}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
+
+.showcase3d{background:#f7f8f3;padding:88px 0 92px;border-top:1px solid #e8ebe3;border-bottom:1px solid #e8ebe3}
+.model-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.model-tile{background:#fff;border:1px solid #e4e9df;border-radius:16px;overflow:hidden;box-shadow:0 12px 36px #203f3109;transition:transform .3s,box-shadow .3s}
+.model-tile:hover{transform:translateY(-6px);box-shadow:0 22px 45px #203f3118}
+.tile-canvas{height:285px;position:relative;background:radial-gradient(ellipse at 50% 40%,#fff 0,#edf1e9 58%,#dce5da 100%);overflow:hidden}
+.tile-canvas canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.tile-canvas canvas:active{cursor:grabbing}
+.tile-tag{position:absolute;top:16px;left:17px;font-size:9px;letter-spacing:1.5px;color:#526657;font-weight:700;pointer-events:none}
+.tile-info{display:flex;align-items:center;justify-content:space-between;padding:19px 20px 21px}
+.tile-info h3{font-size:18px;letter-spacing:-.6px;margin:0 0 7px}
+.tile-info p{font-size:11px;color:#788178;margin:0}
+.tile-arrow{width:35px;height:35px;display:grid;place-items:center;border:1px solid #dfe6dc;border-radius:50%;color:#294b3b;font-size:17px}
+.gallery-hint{text-align:center;font-size:10px;color:#7b857b;letter-spacing:.5px;margin-top:24px}
+@media(max-width:850px){.model-gallery{grid-template-columns:1fr 1fr}.model-tile:last-child{grid-column:1/-1}.model-tile:last-child .tile-canvas{height:260px}}
+@media(max-width:560px){.showcase3d{padding:58px 0}.model-gallery{grid-template-columns:1fr}.model-tile:last-child{grid-column:auto}.tile-canvas{height:265px}}
+
 </style>
 </head>
 <body>
@@ -51,6 +68,13 @@ section{scroll-margin-top:90px}
 <div class="model-card"><div class="model-label">A home, reimagined</div><div class="toggle"><button id="before" type="button">Before</button><button id="after" class="active" type="button">After</button></div><canvas id="house" aria-label="Interactive 3D house. Drag to rotate."></canvas><div class="drag-hint">↔ Drag to explore the home</div></div></div>
 <div class="wrap stats"><div class="stat"><strong>01</strong><span>One clear point of contact</span></div><div class="stat"><strong>02</strong><span>A considered project plan</span></div><div class="stat"><strong>03</strong><span>Details that make a difference</span></div></div>
 <section id="services" class="wrap"><div class="section-head"><div><div class="eyebrow">What we do</div><h2>From foundation<br>to finishing touch.</h2></div><p>Whether you are creating something new or giving an existing space a new chapter, we help move your project forward with confidence.</p></div><div class="cards"><article class="service"><span class="num">01 / BUILD</span><h3>Residential construction</h3><p>Thoughtfully planned homes shaped around your needs, priorities and way of living.</p></article><article class="service"><span class="num">02 / RENEW</span><h3>Renovation</h3><p>Refresh, rework and reimagine spaces with a practical eye for detail.</p></article><article class="service"><span class="num">03 / DESIGN</span><h3>Planning & design</h3><p>Bring your ideas into focus with a considered approach to layout and design.</p></article><article class="service"><span class="num">04 / GUIDE</span><h3>Project coordination</h3><p>A clear process, thoughtful communication and joined-up project planning.</p></article></div></section>
+
+<section id="3d-showcase" class="showcase3d"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Explore in three dimensions</div><h2>Step inside the possibilities.</h2></div><p>Explore architectural concepts from every angle. Drag each model to discover its form, details and character.</p></div><div class="model-gallery">
+<article class="model-tile"><div class="tile-canvas"><canvas id="villa3d" aria-label="Interactive 3D luxury villa model"></canvas><span class="tile-tag">01 / RESIDENTIAL</span></div><div class="tile-info"><div><h3>The contemporary villa</h3><p>Layered volumes · private balconies · garden</p></div><span class="tile-arrow">↗</span></div></article>
+<article class="model-tile"><div class="tile-canvas"><canvas id="office3d" aria-label="Interactive 3D commercial building model"></canvas><span class="tile-tag">02 / COMMERCIAL</span></div><div class="tile-info"><div><h3>Urban workspace</h3><p>Glass façade · clean lines · open frontage</p></div><span class="tile-arrow">↗</span></div></article>
+<article class="model-tile"><div class="tile-canvas"><canvas id="interior3d" aria-label="Interactive 3D living room interior model"></canvas><span class="tile-tag">03 / INTERIOR</span></div><div class="tile-info"><div><h3>Quiet luxury living</h3><p>Warm materials · curated furniture · daylight</p></div><span class="tile-arrow">↗</span></div></article>
+</div><div class="gallery-hint">↔ Drag any model to rotate it · Models are illustrative design concepts</div></div></section>
+
 <section id="projects" class="projects"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Selected directions</div><h2>Ideas made tangible.</h2></div><p>Explore a few illustrative design directions. These are concept visuals, not representations of completed client projects.</p></div><div class="project-grid"><article class="project big"><img loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="Contemporary home exterior concept"><span class="sample">CONCEPT VISUAL</span><div class="project-caption"><small>Residential / Contemporary</small><h3>Light, space & simplicity</h3></div></article><div style="display:grid;gap:16px"><article class="project"><img loading="lazy" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85" alt="Warm modern interior concept"><span class="sample">CONCEPT VISUAL</span><div class="project-caption"><small>Interior / Warm minimal</small><h3>Calm by design</h3></div></article><article class="project"><img loading="lazy" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85" alt="Modern residential architecture concept"><span class="sample">CONCEPT VISUAL</span><div class="project-caption"><small>Architecture / Modern</small><h3>Made for everyday living</h3></div></article></div></div></div></section>
 <section id="about" class="wrap about"><div class="about-art"></div><div><div class="eyebrow">The Nova approach</div><h2>Good building starts with good listening.</h2><p>Every project begins with understanding what matters to you. We believe the best results come from clear conversations, realistic planning and care for the details that turn a structure into a place to belong.</p><p>Nova Builders is here to make the building journey feel more considered, collaborative and clear.</p><a class="btn" href="#contact">Let's talk about your plans ↗</a></div></section>
 <section class="process"><div class="wrap"><div class="section-head"><div><div class="eyebrow">How it works</div><h2>A clearer way to build.</h2></div><p>Good communication at every stage helps keep the project moving in the right direction.</p></div><div class="steps"><article class="step"><b>01</b><h3>Tell us your vision</h3><p>Share your ideas, needs, site and priorities.</p></article><article class="step"><b>02</b><h3>Plan the details</h3><p>Discuss scope, design direction, budget and next steps.</p></article><article class="step"><b>03</b><h3>Bring it to life</h3><p>Coordinate the work with care and clear communication.</p></article><article class="step"><b>04</b><h3>Review & refine</h3><p>Walk through the details and discuss the finish.</p></article></div></div></section>
@@ -84,6 +108,52 @@ canvas.addEventListener('pointerdown',e=>{drag=true;auto=false;lastX=e.clientX;c
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);
 function frame(){requestAnimationFrame(frame);if(!drag&&!reduced)target+=.0018;house.rotation.y+=(target-house.rotation.y)*.06;renderer.render(scene,camera)}frame();
 }catch(e){canvas.style.display='none';document.querySelector('.model-card').style.background='linear-gradient(135deg,#d7dfd3,#aab9aa)';document.querySelector('.model-card').insertAdjacentHTML('beforeend','<div style="position:absolute;inset:55px 20px 35px;display:grid;place-items:center;font:700 30px Manrope;color:#294b3b">A home, thoughtfully built.</div>')}
+
+/* Three additional procedural architecture models */
+function addMiniature(canvasId,kind){
+ const el=document.getElementById(canvasId);if(!el)return;
+ try{
+  const renderer3=new THREE.WebGLRenderer({canvas:el,antialias:true,alpha:true});
+  renderer3.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer3.setSize(el.clientWidth,el.clientHeight,false);renderer3.shadowMap.enabled=true;
+  const sc=new THREE.Scene();const cam=new THREE.PerspectiveCamera(34,el.clientWidth/el.clientHeight,.1,80);cam.position.set(7,5.4,8);cam.lookAt(0,1.1,0);
+  sc.add(new THREE.HemisphereLight(0xffffff,0x879786,2.1));const key=new THREE.DirectionalLight(0xffedcf,2.8);key.position.set(-4,8,5);key.castShadow=true;sc.add(key);
+  const root=new THREE.Group();sc.add(root);
+  const material=(c,r=.72,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+  const wall=material(kind==='office'?0xb8c7c0:0xe8e4d9),trim=material(0x35483d),glass=new THREE.MeshStandardMaterial({color:0x8fb5b2,roughness:.2,metalness:.25}),wood=material(0x98714e),stone=material(0xc5c9bc),green=material(0x638267);
+  const box=(w,h,d,x,y,z,mat,parent=root)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
+  if(kind==='villa'){
+   box(6,.18,5,0,.08,0,stone);box(4.8,1.8,3.6,0,1,0,wall);box(4.3,1.55,3.25,0,2.7,-.05,wall);
+   box(5.1,.16,3.9,0,1.98,0,trim);box(4.7,.18,3.7,0,3.53,0,trim);
+   box(2.2,.12,1.25,1.25,2.0,2.25,stone);for(const x of [.25,2.25])box(.08,1,.08,x,2.5,2.8,trim);box(2,.06,.06,1.25,3,2.8,trim);
+   for(let y of [1.05,2.75])for(let x of [-1.45,1.35]){box(.9,.95,.06,x,y,1.83,glass);box(.06,1,.08,x,y,1.88,trim)}
+   box(.85,1.6,.1,-.1,.9,1.86,wood);
+   for(let x=-2.7;x<=2.7;x+=.45){const shrub=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),green);shrub.position.set(x,.28,2.65);root.add(shrub)}
+   for(const x of [-2.8,2.8]){box(.12,.85,.12,x,.5,-1.8,wood);const crown=new THREE.Mesh(new THREE.SphereGeometry(.55,12,10),green);crown.position.set(x,1.35,-1.8);root.add(crown)}
+  }else if(kind==='office'){
+   box(5.5,.2,4.5,0,.1,0,stone);
+   for(let floor=0;floor<4;floor++){const y=.25+floor*.95;box(4.3,.82,3.4,0,y+.41,0,glass);box(4.45,.09,3.55,0,y+.86,0,trim);box(4.35,.06,3.5,0,y,0,trim);for(let x of [-1.45,-.5,.5,1.45])box(.045,.76,.07,x,y+.41,1.73,trim)}
+   box(1.15,1.7,.12,0,.95,1.78,wood);box(1.7,.14,1.2,0,4.12,.2,trim);
+   box(5,.12,1.1,0,.22,2.65,stone);
+   for(let x of [-2.25,2.25]){box(.12,.65,.12,x,.45,2.1,trim);const shrub=new THREE.Mesh(new THREE.SphereGeometry(.28,12,10),green);shrub.position.set(x,.75,2.1);root.add(shrub)}
+  }else{
+   // Open-front room shell, floor, rug, sofa, table, shelving and pendant.
+   box(5,.16,4.5,0,.08,0,stone);box(5,3,.14,0,1.55,-2.18,wall);box(.14,3,4.4,-2.45,1.55,0,wall);
+   box(2.1,1.05,.78,-.45,.7,-1.25,material(0x9aab9a));box(2.1,.18,.82,-.45,1.22,-1.25,material(0x637b68));for(let x of [-1.3,.4])box(.14,.48,.14,x,.35,-.95,wood);
+   box(2.1,.06,1.3,.3,.19,.05,material(0xc7b69c));box(.12,.45,.12,-.55,.42,.5,wood);box(.12,.45,.12,1.15,.42,.5,wood);
+   const rug=box(3,.035,2.2,.1,.19,.15,material(0xd4c9b6));rug.receiveShadow=true;
+   box(1.35,.12,.7,1.35,.35,-1.45,wood);for(let x of [.8,1.9])box(.06,.35,.06,x,.18,-1.45,trim);
+   box(1.2,2.2,.12,1.95,1.25,-2.05,trim);for(let y of [.65,1.25,1.85])box(1.1,.04,.08,1.95,y,-1.96,wood);
+   const lamp=new THREE.Mesh(new THREE.CylinderGeometry(.06,.42,.22,20),material(0xc4a36d));lamp.position.set(.2,2.75,-.4);root.add(lamp);box(.035,.55,.035,.2,2.98,-.4,trim);
+   const window=box(1.25,1.6,.06,-1.15,1.65,-2.08,glass);window.material=glass;
+  }
+  let down=false,last=0,rotation=0;el.addEventListener('pointerdown',e=>{down=true;last=e.clientX;el.setPointerCapture(e.pointerId)});el.addEventListener('pointermove',e=>{if(down){rotation+=(e.clientX-last)*.012;last=e.clientX}});el.addEventListener('pointerup',()=>down=false);el.addEventListener('pointercancel',()=>down=false);
+  const resize=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;renderer3.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(resize).observe(el);
+  const noMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tick=()=>{if(!down&&!noMotion)rotation+=.002;root.rotation.y+=(rotation-root.rotation.y)*.07;renderer3.render(sc,cam);requestAnimationFrame(tick)};tick();
+ }catch(err){console.warn('3D preview unavailable:',canvasId,err)}
+}
+addMiniature('villa3d','villa');addMiniature('office3d','office');addMiniature('interior3d','interior');
+
 document.querySelector('#quote').addEventListener('submit',e=>{e.preventDefault();document.querySelector('#success').style.display='block'});document.querySelector('#year').textContent=new Date().getFullYear();
 </script>
 
